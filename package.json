@@ -1,0 +1,74 @@
+{
+  "name": "bb-plugin-wide-thread",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/docomoz/bb-plugin-wide-thread.git"
+  },
+  "homepage": "https://github.com/docomoz/bb-plugin-wide-thread#readme",
+  "bugs": {
+    "url": "https://github.com/docomoz/bb-plugin-wide-thread/issues"
+  },
+  "keywords": [
+    "bb-plugin",
+    "width",
+    "wide",
+    "full-width",
+    "layout",
+    "reading",
+    "expand",
+    "toggle",
+    "thread"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/layout.test.ts src/store.test.ts server.test.ts"
+  },
+  "bb": {
+    "name": "Wide Thread",
+    "description": "Expand any thread and its composer to fill the pane width in one click, remembered per thread for charts, slides, and wide tables.",
+    "branding": {
+      "icon": "./assets/icon.svg",
+      "experimental_icons": {
+        "expand": "./assets/expand.svg",
+        "collapse": "./assets/collapse.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "bbMarketplace": {
+    "category": "themes-and-appearance",
+    "secondaryCategories": [
+      "thread-content"
+    ],
+    "screenshots": [
+      "./screenshots/wide-mode.png",
+      "./screenshots/reading-mode.png",
+      "./screenshots/settings.png"
+    ]
+  },
+  "dependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.0.3",
+    "cron-parser": "^5.5.0",
+    "hono": "^4.11.9",
+    "sonner": "^2.0.8",
+    "typescript": "^5.7.0"
+  }
+}
