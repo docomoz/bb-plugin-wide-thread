@@ -19,6 +19,8 @@ import {
 import { createPortal } from "react-dom";
 import { REALTIME_CHANNEL, type rpcContract } from "./src/contract.ts";
 import {
+  DEFAULT_WIDE_MAX_WIDTH_PX,
+  DEFAULT_WIDE_WIDTH_PERCENT,
   HEADER_SLOT_ATTR,
   STYLE_ELEMENT_ID,
   TOGGLE_BUTTON_CLASS,
@@ -27,6 +29,8 @@ import {
   clearAllPaneWidthAttributes,
   findHeaderControlsContainer,
   findThreadPaneRoot,
+  sanitizeWideMaxWidthPx,
+  sanitizeWideWidthPercent,
 } from "./src/layout.ts";
 import {
   createWideThreadStore,
@@ -215,6 +219,12 @@ function WideThreadPaneScope({ threadId }: ExperimentalThreadHeaderRowProps) {
     "expandComposer",
     snapshot.expandComposer,
   );
+  const wideWidthPercent = sanitizeWideWidthPercent(
+    values?.wideWidthPercent ?? DEFAULT_WIDE_WIDTH_PERCENT,
+  );
+  const wideMaxWidthPx = sanitizeWideMaxWidthPx(
+    values?.wideMaxWidthPx ?? DEFAULT_WIDE_MAX_WIDTH_PX,
+  );
   const isWide = resolveThreadWide(threadId, snapshot.overrides, defaultWide);
 
   useLayoutEffect(() => {
@@ -268,15 +278,21 @@ function WideThreadPaneScope({ threadId }: ExperimentalThreadHeaderRowProps) {
 
   useLayoutEffect(() => {
     if (!paneEl) return;
-    applyPaneWidthAttributes(paneEl, isWide, expandComposer);
+    applyPaneWidthAttributes(
+      paneEl,
+      isWide,
+      expandComposer,
+      wideWidthPercent,
+      wideMaxWidthPx,
+    );
     return () => {
       applyPaneWidthAttributes(paneEl, false, false);
     };
-  }, [paneEl, isWide, expandComposer]);
+  }, [paneEl, isWide, expandComposer, wideWidthPercent, wideMaxWidthPx]);
 
   const label = isWide
     ? "Restore default reading width (Alt+Shift+W)"
-    : "Expand thread to full width (Alt+Shift+W)";
+    : "Expand thread width (Alt+Shift+W)";
 
   return (
     <>

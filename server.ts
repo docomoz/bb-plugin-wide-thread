@@ -1,5 +1,10 @@
 import type { BbPluginApi } from "@get-bb/plugin-sdk";
+import { z } from "zod";
 import { REALTIME_CHANNEL, rpcContract } from "./src/contract.ts";
+import {
+  DEFAULT_WIDE_MAX_WIDTH_PX,
+  DEFAULT_WIDE_WIDTH_PERCENT,
+} from "./src/layout.ts";
 
 const MIGRATIONS = [
   `CREATE TABLE IF NOT EXISTS thread_width_overrides (
@@ -15,7 +20,7 @@ export default async function plugin(bb: BbPluginApi) {
       type: "boolean",
       label: "Expand threads by default",
       description:
-        "Open every thread at full pane width unless narrowed individually.",
+        "Open every thread in wide mode unless narrowed individually.",
       default: false,
     },
     expandComposer: {
@@ -24,6 +29,28 @@ export default async function plugin(bb: BbPluginApi) {
       description:
         "Widen the prompt box and cards above it to match expanded threads.",
       default: true,
+    },
+    wideWidthPercent: {
+      type: "number",
+      label: "Wide width (% of pane)",
+      description:
+        "Target width of expanded threads as a percentage of the pane (60–100). Smaller panes expand smoothly to at least 960px.",
+      experimental_schema: z.number().int().min(60).max(100),
+      default: DEFAULT_WIDE_WIDTH_PERCENT,
+    },
+    wideMaxWidthPx: {
+      type: "number",
+      label: "Maximum width in px (0 = no cap)",
+      description:
+        "Upper width limit on large or ultrawide monitors (900–3200, or 0 for no pixel cap).",
+      experimental_schema: z
+        .number()
+        .int()
+        .refine(
+          (value) => value === 0 || (value >= 900 && value <= 3200),
+          "Must be 0 or an integer between 900 and 3200",
+        ),
+      default: DEFAULT_WIDE_MAX_WIDTH_PX,
     },
   });
 
