@@ -4,7 +4,7 @@ Keep BB's comfortable 760px reading column for everyday conversations, and expan
 
 - **One-click header toggle.** Click the width toggle button in the top-right corner of any thread header (beside the panel controls) to fill the pane width, and click again to return to 760px. Also available in the thread actions menu.
 - **Remembered per thread.** Each thread keeps its own width choice across reloads, browser tabs, and devices via your BB server. In split view, a wide thread sits cleanly beside a narrow reading-width thread without affecting it.
-- **Aligned composer and rail clearance.** Expanded threads lift BB's 760px cap and `--md-content-w` limit on the transcript, wide blocks, and prompt box while reserving right-edge room when BB's thread outline rail is visible.
+- **Edge-to-edge alignment.** Expanded threads lift BB's 760px cap and `--md-content-w` limit on the transcript, wide blocks, and prompt box with symmetric 16px horizontal padding so messages and the composer span the full pane width.
 - **Keyboard command.** Run **Toggle wide thread** from the command palette or press `Alt+Shift+W` (rebindable in **Settings → Keyboard**).
 - **Optional defaults.** In plugin settings, choose whether threads open wide by default and whether the composer expands with the thread.
 

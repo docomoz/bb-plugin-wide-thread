@@ -31,7 +31,7 @@ function makeNode(
   };
 }
 
-test("buildWideThreadCss scopes transcript, wide-block vars, rail clearance, and composer rules", () => {
+test("buildWideThreadCss scopes transcript, wide-block vars, symmetric padding, and composer rules", () => {
   const css = buildWideThreadCss();
   assert.match(css, /\[data-wide-thread="true"\] \[data-page-scroll-viewport\] > div/);
   assert.match(css, /padding-inline-end:\s*0 !important/);
@@ -40,7 +40,7 @@ test("buildWideThreadCss scopes transcript, wide-block vars, rail clearance, and
   assert.match(css, /--md-content-w:\s*100% !important/);
   assert.match(css, /--md-wide-block-max:\s*100% !important/);
   assert.match(css, /--md-wide-block-start-offset:\s*0px !important/);
-  assert.match(css, /\[data-thread-rail\]:not\(\.hidden\)/);
+  assert.doesNotMatch(css, /padding-right:\s*3rem/);
   assert.match(
     css,
     /\[data-wide-thread="true"\]\[data-wide-thread-composer="true"\] \.chat-prompt-box/,

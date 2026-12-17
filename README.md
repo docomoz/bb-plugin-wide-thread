@@ -7,7 +7,7 @@ Expand any BB thread and its composer to fill the available pane width in one cl
 - **Thread header toggle:** Click the width toggle icon in the top-right corner of any thread header (beside the panel controls) to switch between BB's 760px reading column and full pane width. Also available in the thread actions menu.
 - **Per-thread memory, synced across windows:** Keep everyday chats at 760px while specific threads stay expanded across reloads, tabs, and devices.
 - **Split-view safe:** Expanding one pane leaves neighboring split panes untouched.
-- **Clean alignment:** Expands the transcript, wide markdown blocks, inline UI cards, and composer together while preserving clearance for BB's right-edge thread outline rail.
+- **Edge-to-edge alignment:** Expands the transcript, wide markdown blocks, inline UI cards, and composer together with symmetric 16px horizontal padding across the full pane width.
 - **Command palette & shortcut:** Run **Toggle wide thread** from the command palette or press `Alt+Shift+W` (rebindable in **Settings → Keyboard**).
 - **Configurable defaults:** Toggle **Expand threads by default** and **Expand composer with thread** in the plugin's settings page.
 
